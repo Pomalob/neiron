@@ -1,0 +1,22 @@
+{
+  "source": "D:\\Claude\\projects\\neiron\\reports\\ocr_manual_review_300.csv",
+  "n_rows": 300,
+  "n_verified": 300,
+  "complete_300": true,
+  "counts": {
+    "marking_present_no": 28,
+    "unreadable": 65,
+    "name_mismatch": 2,
+    "label_errors": 2,
+    "no_marking_or_unreadable": 65
+  },
+  "label_error_share": 0.0067,
+  "problems": [],
+  "kp3": {
+    "threshold": 1.0,
+    "n_nonreadable": 65,
+    "n_checked": 65,
+    "violations": [],
+    "passed": true
+  }
+}

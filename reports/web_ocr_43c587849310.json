@@ -1,0 +1,12 @@
+[
+  {
+    "file": "demo_2023-Z32255.jpg",
+    "heat": "2023-Z32255",
+    "sheet": "15",
+    "format": "Z",
+    "confidence": 0.9637,
+    "needs_review": false,
+    "status": "ok",
+    "error": null
+  }
+]

@@ -1,0 +1,29 @@
+# окружение
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# данные и веса — не публикуются (данные заказчика)
+data/raw/
+data/interim/
+data/processed/
+ocr/review_300/
+models/*
+!models/.gitkeep
+
+# артефакты прогонов
+experiments/*.jsonl
+experiments/runs/
+*.log
+install_core.log
+
+# отчёты-артефакты
+*.pdf
+!reports/**/*.pdf
+
+# ОС
+Thumbs.db
+desktop.ini
+.DS_Store

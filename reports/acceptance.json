@@ -1,0 +1,47 @@
+{
+  "pressure": {
+    "seconds": 0.42,
+    "stations": [
+      "КС-15",
+      "КС-16",
+      "КС-17",
+      "КС-19"
+    ],
+    "stations_with_error": [],
+    "rows": 96,
+    "columns": [
+      "station",
+      "datetime",
+      "P_in",
+      "P_out",
+      "status"
+    ],
+    "csv": "D:\\Claude\\projects\\neiron\\reports\\acceptance_pressure.csv",
+    "limit_seconds": 10,
+    "passed": true
+  },
+  "nomenclature": {
+    "seconds": 1.21,
+    "rows": 100,
+    "xlsx": "D:\\Claude\\projects\\neiron\\reports\\acceptance_nomenclature_100.xlsx",
+    "limit_seconds": 120,
+    "passed": true
+  },
+  "ocr": {
+    "easyocr": {
+      "mean_seconds_test": 5.246914004024706,
+      "limit_seconds": 3,
+      "passed": false
+    },
+    "paddleocr": {
+      "mean_seconds_test": 25.859029213587444,
+      "limit_seconds": 3,
+      "passed": false
+    },
+    "paddleocr_mobile": {
+      "mean_seconds_test": 2.4867783366180047,
+      "limit_seconds": 3,
+      "passed": true
+    }
+  }
+}

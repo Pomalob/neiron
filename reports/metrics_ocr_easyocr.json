@@ -1,0 +1,53 @@
+{
+  "engine": "easyocr",
+  "threshold": 0.0,
+  "val": {
+    "n": 128,
+    "heat_acc": 0.0078125,
+    "sheet_acc": 0.0078125,
+    "pair_acc": 0.0078125,
+    "review_share": 0.9921875,
+    "accepted": 1,
+    "false_rate": 0.0,
+    "mean_seconds": 4.5722409430891275
+  },
+  "test": {
+    "n": 38,
+    "heat_acc": 0.02631578947368421,
+    "sheet_acc": 0.02631578947368421,
+    "pair_acc": 0.02631578947368421,
+    "review_share": 0.9736842105263158,
+    "accepted": 1,
+    "false_rate": 0.0,
+    "mean_seconds": 5.246914004024706
+  },
+  "by_format": [
+    {
+      "format": "V",
+      "n": 8,
+      "heat_acc": 0.0,
+      "sheet_acc": 0.0,
+      "pair_acc": 0.0,
+      "review_share": 1.0,
+      "false_rate": null
+    },
+    {
+      "format": "Z",
+      "n": 13,
+      "heat_acc": 0.0,
+      "sheet_acc": 0.0,
+      "pair_acc": 0.0,
+      "review_share": 1.0,
+      "false_rate": null
+    },
+    {
+      "format": "В",
+      "n": 17,
+      "heat_acc": 0.058823529411764705,
+      "sheet_acc": 0.058823529411764705,
+      "pair_acc": 0.058823529411764705,
+      "review_share": 0.9411764705882353,
+      "false_rate": 0.0
+    }
+  ]
+}

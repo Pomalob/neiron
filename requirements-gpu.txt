@@ -1,0 +1,15 @@
+# Дополнительные пакеты для GPU-экспериментов (НФТ-5, CUDA).
+# Штатное окружение остаётся CPU-ONLY: requirements.txt + requirements-ocr.txt.
+#
+# .venv-gpu создаётся копией .venv, затем вместо CPU-сборок ставятся:
+#   pip install --no-deps --force-reinstall \
+#     torch==2.14.1+cu130 torchvision==0.29.1+cu130 \
+#     --index-url https://download.pytorch.org/whl/cu130
+#   pip install --no-deps --force-reinstall paddlepaddle_gpu-3.3.1+cu130-cp312-cp312-win_amd64.whl
+#
+# Paddle GPU на Windows ищет CUDA/cuDNN DLL в PATH; они поставляются вместе
+# с CUDA-сборкой torch (torch/lib). ocr.src.engine добавляет этот каталог
+# автоматически при NEIRON_OCR_DEVICE=gpu.
+torch==2.14.1+cu130
+torchvision==0.29.1+cu130
+paddlepaddle-gpu==3.3.1

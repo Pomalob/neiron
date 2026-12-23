@@ -1,0 +1,12 @@
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.git/
+data/raw/
+data/interim/
+data/processed/
+ocr/review_300/
+experiments/*.jsonl
+reports/web_*
+*.log

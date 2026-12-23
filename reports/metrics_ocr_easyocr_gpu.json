@@ -1,0 +1,54 @@
+{
+  "engine": "easyocr",
+  "device": "gpu",
+  "threshold": 0.0,
+  "val": {
+    "n": 128,
+    "heat_acc": 0.0078125,
+    "sheet_acc": 0.0078125,
+    "pair_acc": 0.0078125,
+    "review_share": 0.9921875,
+    "accepted": 1,
+    "false_rate": 0.0,
+    "mean_seconds": 0.4785269144922495
+  },
+  "test": {
+    "n": 33,
+    "heat_acc": 0.030303030303030304,
+    "sheet_acc": 0.030303030303030304,
+    "pair_acc": 0.030303030303030304,
+    "review_share": 0.9696969696969697,
+    "accepted": 1,
+    "false_rate": 0.0,
+    "mean_seconds": 0.5003010070685184
+  },
+  "by_format": [
+    {
+      "format": "V",
+      "n": 5,
+      "heat_acc": 0.0,
+      "sheet_acc": 0.0,
+      "pair_acc": 0.0,
+      "review_share": 1.0,
+      "false_rate": null
+    },
+    {
+      "format": "Z",
+      "n": 11,
+      "heat_acc": 0.0,
+      "sheet_acc": 0.0,
+      "pair_acc": 0.0,
+      "review_share": 1.0,
+      "false_rate": null
+    },
+    {
+      "format": "В",
+      "n": 17,
+      "heat_acc": 0.058823529411764705,
+      "sheet_acc": 0.058823529411764705,
+      "pair_acc": 0.058823529411764705,
+      "review_share": 0.9411764705882353,
+      "false_rate": 0.0
+    }
+  ]
+}

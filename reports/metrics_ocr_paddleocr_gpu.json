@@ -1,0 +1,54 @@
+{
+  "engine": "paddleocr",
+  "device": "gpu",
+  "threshold": 0.84,
+  "val": {
+    "n": 16,
+    "heat_acc": 0.125,
+    "sheet_acc": 0.125,
+    "pair_acc": 0.0625,
+    "review_share": 0.9375,
+    "accepted": 1,
+    "false_rate": 0.0,
+    "mean_seconds": 0.5653697997331619
+  },
+  "test": {
+    "n": 15,
+    "heat_acc": 0.06666666666666667,
+    "sheet_acc": 0.0,
+    "pair_acc": 0.0,
+    "review_share": 0.9333333333333333,
+    "accepted": 1,
+    "false_rate": 1.0,
+    "mean_seconds": 0.5011870543162028
+  },
+  "by_format": [
+    {
+      "format": "V",
+      "n": 2,
+      "heat_acc": 0.0,
+      "sheet_acc": 0.0,
+      "pair_acc": 0.0,
+      "review_share": 1.0,
+      "false_rate": null
+    },
+    {
+      "format": "Z",
+      "n": 4,
+      "heat_acc": 0.0,
+      "sheet_acc": 0.0,
+      "pair_acc": 0.0,
+      "review_share": 1.0,
+      "false_rate": null
+    },
+    {
+      "format": "В",
+      "n": 9,
+      "heat_acc": 0.1111111111111111,
+      "sheet_acc": 0.0,
+      "pair_acc": 0.0,
+      "review_share": 0.8888888888888888,
+      "false_rate": 1.0
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "year": 2023,
+  "sheet": "НГП",
+  "diam_limit_mm": 530,
+  "n": 119,
+  "ok": 116,
+  "share_pct": 97.48,
+  "threshold_pct": 95.0,
+  "passed": true,
+  "non_bs_kinds": {
+    "null": 3
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "feature_set": "mvp",
+  "features": [
+    "h",
+    "hour",
+    "dow",
+    "month",
+    "P_in_last",
+    "P_in_mean_1d",
+    "P_in_std_1d",
+    "P_in_lag_1d",
+    "P_in_lag_7d",
+    "P_out_last",
+    "P_out_mean_1d",
+    "P_out_std_1d",
+    "P_out_lag_1d",
+    "P_out_lag_7d"
+  ],
+  "n_features": 14,
+  "test_mean_mape": 1.189591028544822,
+  "test_mean_mae_gain_pct": 11.504312025809082,
+  "test_min_daily_share": 95.65217391304348,
+  "val_mean_mape": 1.12540993675773,
+  "train_mean_mape": 0.9753748938519203
+}

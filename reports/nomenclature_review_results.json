@@ -1,0 +1,57 @@
+{
+  "source": "D:\\Claude\\projects\\neiron\\reports\\nomenclature_review_100.csv",
+  "n_rows": 100,
+  "n_verified": 100,
+  "complete_100": true,
+  "threshold": 0.95,
+  "f1": 0.9959,
+  "passed": true,
+  "tp": 490,
+  "fp": 2,
+  "fn": 2,
+  "by_attr": {
+    "kind": {
+      "tp": 100,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+    },
+    "diam": {
+      "tp": 99,
+      "fp": 1,
+      "fn": 1,
+      "f1": 0.99
+    },
+    "wall": {
+      "tp": 99,
+      "fp": 1,
+      "fn": 1,
+      "f1": 0.99
+    },
+    "klass": {
+      "tp": 85,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+    },
+    "group": {
+      "tp": 73,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+    },
+    "standard": {
+      "tp": 24,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+    },
+    "conn": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+    }
+  },
+  "errors": []
+}

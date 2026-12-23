@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Нейронные сети — MVP</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="/static/vue.global.prod.js"></script>
+  </head>
+  <body>
+    <div id="app" v-cloak>
+      <header class="topbar">
+        <div>
+          <h1>Нейронные сети — MVP</h1>
+          <p class="muted">ПГНИУ · три проекта по ТЗ · локальный запуск</p>
+        </div>
+        <div class="badges">
+          <span class="badge ok">Прогноз давления</span>
+          <span class="badge ok">Поиск номенклатур</span>
+          <span class="badge warn">Маркировка</span>
+        </div>
+      </header>
+
+      <nav class="tabs">
+        <button v-for="t in tabs" :key="t.id" :class="{active: tab === t.id}" @click="tab = t.id">
+          {{ t.label }}
+        </button>
+      </nav>
+
+      <!-- Прогноз давления -->
+      <section v-if="tab === 'pressure'" class="card">
+        <div class="row">
+          <label>Директория с CSV КС (ФТ-9)
+            <input type="text" v-model="pressure.directory" @change="loadStations" placeholder="например, data/raw/pressure" />
+          </label>
+          <label>Компрессорная станция
+            <select v-model="pressure.station" @change="loadDates">
+              <option v-for="s in pressure.stations" :key="s">{{ s }}</option>
+            </select>
+          </label>
+          <label>Сутки планирования
+            <select v-model="pressure.date">
+              <option v-for="d in pressure.dates" :key="d">{{ d }}</option>
+            </select>
+          </label>
+          <button class="primary" :disabled="pressure.loading" @click="runPressure">
+            {{ pressure.loading ? 'Считаем…' : 'Построить прогноз' }}
+          </button>
+          <a v-if="pressure.download" class="button ghost" :href="pressure.download">Скачать CSV</a>
+        </div>
+        <p class="muted">Если директория не указана, используется кэш репозитория (<code>data/interim/pressure_samples.pkl</code>).</p>
+        <p v-if="pressure.error" class="error">{{ pressure.error }}</p>
+
+        <div v-if="pressure.rows.length" class="grid-2">
+          <div class="chart-wrap">
+            <svg viewBox="0 0 760 300" class="chart">
+              <g v-for="g in pressureGrid" :key="g.y">
+                <line :x1="48" :x2="748" :y1="g.y" :y2="g.y" class="grid" />
+                <text x="6" :y="g.y + 4" class="axis">{{ g.label }}</text>
+              </g>
+              <polyline :points="pressurePathIn" class="line in" />
+              <polyline :points="pressurePathOut" class="line out" />
+              <polyline :points="pressurePathInFact" class="line fact" />
+              <text x="60" y="18" class="legend in">P_in прогноз</text>
+              <text x="210" y="18" class="legend out">P_out прогноз</text>
+              <text x="370" y="18" class="legend fact">факт P_in</text>
+            </svg>
+          </div>
+          <div class="table-wrap short">
+            <table>
+              <thead><tr><th>Время</th><th>P_in</th><th>P_out</th><th>Факт P_in</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr v-for="r in pressure.rows" :key="r.target_time">
+                  <td>{{ r.target_time.slice(11) }}</td>
+                  <td>{{ r.P_in }}</td>
+                  <td>{{ r.P_out }}</td>
+                  <td>{{ r.P_in_fact ?? '—' }}</td>
+                  <td>{{ r.status }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div v-if="pressure.history.length" class="chart-wrap" style="margin-top:12px">
+          <p class="muted">Фактическое давление за 7 суток (ФТ-11): {{ pressure.history.length }} замеров</p>
+          <svg viewBox="0 0 760 200" class="chart">
+            <polyline :points="historyPathIn" class="line hist in" />
+            <polyline :points="historyPathOut" class="line hist out" />
+            <text x="60" y="18" class="legend in">P_in факт</text>
+            <text x="210" y="18" class="legend out">P_out факт</text>
+          </svg>
+        </div>
+        <p v-if="pressure.rows.length" class="muted">
+          Модель выбирается по валидации 01–08.2023; тест — 10–12.2023. Прогноз — отклонение от последнего замера,
+          коэффициент сжатия α подобран на валидации.
+        </p>
+      </section>
+
+      <!-- Номенклатуры -->
+      <section v-if="tab === 'nomenclature'" class="card">
+        <div class="row grow" style="margin-bottom:12px">
+          <label>Название трубы
+            <input type="text" v-model="nom.query" placeholder="например, Труба бесшовная 89х8 К52 ТУ 14-3Р-167-2019" @keyup.enter="runNomenclatureText" />
+          </label>
+          <button class="primary" :disabled="nom.loadingText || !nom.query.trim()" @click="runNomenclatureText">
+            {{ nom.loadingText ? 'Подбираем…' : 'Подобрать по названию' }}
+          </button>
+        </div>
+        <div class="row">
+          <label class="file">Файл запросов (.xlsx / .csv / .txt)
+            <input type="file" accept=".xlsx,.xlsm,.csv,.txt" @change="pickFile" />
+          </label>
+          <button class="primary" :disabled="nom.loading || !nom.file" @click="runNomenclature">
+            {{ nom.loading ? 'Подбираем…' : 'Подобрать замены' }}
+          </button>
+          <a v-if="nom.download" class="button ghost" :href="nom.download">Скачать CSV</a>
+          <a v-if="nom.downloadXlsx" class="button ghost" :href="nom.downloadXlsx">Скачать XLSX</a>
+        </div>
+        <p class="muted">Нужны столбцы «Запрос» (или query) и, если есть, «Лист» (НГП / ОБС, НКТ).</p>
+        <p v-if="nom.seconds !== null" class="muted">
+          Обработано {{ nom.rows.length }} поз. за {{ nom.seconds }} с.
+        </p>
+        <p v-if="nom.error" class="error">{{ nom.error }}</p>
+        <div v-if="nom.rows.length" class="table-wrap">
+          <table>
+            <thead><tr><th>Запрос</th><th>Лист</th><th>Статус</th><th>Выбранный кандидат</th><th>Уверенность</th><th>Top-2</th><th>Top-3</th><th>Top-4</th><th>Top-5</th><th></th></tr></thead>
+            <tbody>
+              <tr v-for="(r, i) in nom.rows" :key="i">
+                <td class="query">{{ r.query }}</td>
+                <td>{{ r.sheet }}</td>
+                <td>{{ r.status === 'skipped' ? 'пропущено' : 'ok' }}</td>
+                <td class="best">
+                  <select v-model="nom.edits[i]" class="candidate-select" :disabled="r.status === 'skipped'">
+                    <option v-for="c in nomCandidates(r)" :key="c" :value="c">{{ c }}</option>
+                  </select>
+                </td>
+                <td>{{ r.top1_score }}</td>
+                <td>{{ r.top2 }}</td>
+                <td>{{ r.top3 }}</td>
+                <td>{{ r.top4 }}</td>
+                <td>{{ r.top5 }}</td>
+                <td>
+                  <button class="ghost small" @click="saveCorrection(r, i)" :disabled="r.status === 'skipped' || nom.saved[i]">
+                    {{ nom.saved[i] ? 'Сохранено' : 'В журнал' }}
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Маркировка -->
+      <section v-if="tab === 'ocr'" class="card">
+        <div class="row grow" style="margin-bottom:12px">
+          <label class="file">Фотография маркировки (один кадр)
+            <input type="file" accept="image/*" @change="pickOcrPhoto" />
+          </label>
+          <button class="primary" :disabled="ocr.running || !ocr.photo" @click="uploadOcrPhoto">
+            {{ ocr.running ? 'Обрабатываем…' : 'Распознать фото' }}
+          </button>
+        </div>
+        <div class="row">
+          <label class="grow">Директория с изображениями
+            <input v-model="ocr.directory" placeholder="data/raw/ocr" />
+          </label>
+          <label>Движок
+            <select v-model="ocr.engine">
+              <option value="paddleocr_mobile">PaddleOCR mobile (≤ 3 с, НФТ-5)</option>
+              <option value="paddleocr">PaddleOCR server</option>
+              <option value="easyocr">EasyOCR (базовый)</option>
+            </select>
+          </label>
+          <label>180° (ФТ-3)
+            <input type="checkbox" v-model="ocr.flip" />
+          </label>
+          <label>Лимит кадров
+            <input v-model.number="ocr.limit" type="number" min="1" placeholder="все" />
+          </label>
+          <button class="primary" :disabled="ocr.running || !ocr.directory" @click="runOcr">
+            {{ ocr.running ? 'Обрабатываем…' : 'Запустить' }}
+          </button>
+        </div>
+        <p class="muted">
+          Кадры обрабатываются по одному; ошибка файла не останавливает очередь. JSON содержит все ключи схемы ФТ-9.
+        </p>
+        <div v-if="ocr.running" class="progress">
+          <div class="bar" :style="{width: ocr.percent + '%'}"></div>
+          <span>{{ ocr.done }} / {{ ocr.total || '?' }} — {{ ocr.current }}</span>
+        </div>
+        <p v-if="ocr.error" class="error">{{ ocr.error }}</p>
+
+        <div v-if="ocr.summary" class="stats">
+          <div><b>{{ ocr.summary.total }}</b><span>кадров</span></div>
+          <div><b>{{ ocr.summary.ok }}</b><span>распознано полностью</span></div>
+          <div><b>{{ ocr.summary.review }}</b><span>на ручную проверку</span></div>
+          <div><b>{{ ocr.summary.errors }}</b><span>ошибок</span></div>
+          <div><b>{{ ocr.summary.mean_seconds }} с</b><span>на кадр</span></div>
+        </div>
+
+        <div v-if="ocr.rows.length" class="row">
+          <a v-if="ocr.download" class="button ghost" :href="ocr.download">Скачать JSON</a>
+          <span class="muted">Показаны первые 100 записей; список проверки — ниже.</span>
+        </div>
+        <div v-if="ocr.rows.length" class="table-wrap short">
+          <table>
+            <thead><tr><th>Файл</th><th>Плавка</th><th>Лист</th><th>Формат</th><th>Уверенность</th><th>Статус</th><th>Проверка</th></tr></thead>
+            <tbody>
+              <tr v-for="r in ocr.rows.slice(0, 100)" :key="r.file" :class="{review: r.needs_review}">
+                <td class="file">{{ r.file }}</td>
+                <td>{{ r.heat ?? '—' }}</td>
+                <td>{{ r.sheet ?? '—' }}</td>
+                <td>{{ r.format ?? '—' }}</td>
+                <td>{{ r.confidence }}</td>
+                <td>{{ r.status }}</td>
+                <td>{{ r.needs_review ? 'да' : 'нет' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <details v-if="ocr.review.length" class="review-list">
+          <summary>Файлы с needs_review = true ({{ ocr.review.length }})</summary>
+          <p v-for="f in ocr.review" :key="f">{{ f }}</p>
+        </details>
+      </section>
+
+      <footer class="footer">
+        <span>Отчёт: <code>reports/ОТЧЁТ.md</code></span>
+        <span>Журнал: <code>experiments/experiments.jsonl</code></span>
+      </footer>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

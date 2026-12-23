@@ -1,0 +1,11 @@
+{
+  "test_mean_mape": 1.199112855351446,
+  "test_mean_mae_gain_pct": 10.887479213867508,
+  "test_mae_gain_pct_P_in": 10.059088397630806,
+  "test_mae_gain_pct_P_out": 11.715870030104211,
+  "test_min_daily_share": 95.65217391304348,
+  "test_mean_naive_mape": 1.3544290009034041,
+  "train_mean_mape": 0.9918408134923759,
+  "val_mean_mape": 1.1253534734136608,
+  "test_interval_coverage": 0.7550264526948762
+}

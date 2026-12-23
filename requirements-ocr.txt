@@ -1,0 +1,12 @@
+# OCR-зависимости проекта «Считывание маркировки».
+# Версии зафиксированы точными пинами (ТЗ НФТ-2, НФТ-10).
+# CPU-колёса torch/torchvision ставятся с индекса PyTorch (см. README);
+# веса моделей лежат в models/ocr/ и включаются в окружение (tools.bootstrap).
+# OpenCV: обе сборки 4.10.0.84 (contrib приходит с paddlex), cv2 = 4.10.0.
+opencv-python-headless==4.10.0.84
+opencv-contrib-python==4.10.0.84
+easyocr==1.7.2
+paddlepaddle==3.3.1
+paddleocr==3.7.0
+torch==2.15.0
+torchvision==0.29.1
